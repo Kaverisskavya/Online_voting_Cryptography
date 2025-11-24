@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Voter Login</h2>
+<form method="post">
+    <label>Username:</label>
+    <input type="text" name="username" required>
+
+    <label>Password:</label>
+    <input type="password" name="password" required>
+
+    <button class="btn btn-primary" type="submit">Login</button>
+</form>
+
+<br>
+<p>Admin? <a href="{{ url_for('admin_login') }}">Click here for admin login</a></p>
+{% endblock %}

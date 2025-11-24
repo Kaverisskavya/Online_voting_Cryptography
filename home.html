@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 style="text-align:center; margin-bottom: 20px;">
+    Secure Online Voting System
+</h2>
+
+<div style="display: flex; justify-content: center; gap: 40px;">
+
+    <!-- Voter login box -->
+    <div style="
+        width: 280px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    ">
+        <h3 style="text-align:center; margin-top:0;">Voter Login</h3>
+        <form method="post" action="{{ url_for('login') }}">
+            <label>Username</label><br>
+            <input type="text" name="username" required
+                   style="width:100%; padding:6px; margin:4px 0 12px;"><br>
+
+            <label>Password</label><br>
+            <input type="password" name="password" required
+                   style="width:100%; padding:6px; margin:4px 0 16px;"><br>
+
+            <button type="submit"
+                    style="width:100%; padding:8px; border:none;
+                           border-radius:4px; background:#007bff; color:white;">
+                Login
+            </button>
+        </form>
+    </div>
+
+    <!-- Admin login box -->
+    <div style="
+        width: 280px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    ">
+        <h3 style="text-align:center; margin-top:0;">Admin Login</h3>
+        <form method="post" action="{{ url_for('adminlogin') }}">
+            <label>Username</label><br>
+            <input type="text" name="username" required
+                   style="width:100%; padding:6px; margin:4px 0 12px;"><br>
+
+            <label>Password</label><br>
+            <input type="password" name="password" required
+                   style="width:100%; padding:6px; margin:4px 0 16px;"><br>
+
+            <button type="submit"
+                    style="width:100%; padding:8px; border:none;
+                           border-radius:4px; background:#dc3545; color:white;">
+                Login
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}

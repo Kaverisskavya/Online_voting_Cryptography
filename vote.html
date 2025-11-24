@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Cast Your Vote</h2>
+
+{% if voted %}
+    <p><b>You have already voted. Thank you!</b></p>
+    <form action="{{ url_for('logout') }}">
+        <button class="btn btn-link" type="submit">Logout</button>
+    </form>
+{% else %}
+    <form method="post">
+        <p>Select a candidate:</p>
+        {% for c in candidates %}
+            <div>
+                <input type="radio" id="{{ c }}" name="candidate" value="{{ c }}" required>
+                <label for="{{ c }}">{{ c }}</label>
+            </div>
+        {% endfor %}
+        <br>
+        <button class="btn btn-primary" type="submit">Submit Vote</button>
+    </form>
+
+    <br>
+    <form action="{{ url_for('logout') }}">
+        <button class="btn btn-link" type="submit">Logout</button>
+    </form>
+{% endif %}
+{% endblock %}

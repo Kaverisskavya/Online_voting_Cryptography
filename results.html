@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Election Results</h2>
+
+<ul>
+  {% for name, count in counts.items() %}
+    <li>{{ name }} : {{ count }} vote(s)</li>
+  {% endfor %}
+</ul>
+
+{% if max_votes == 0 %}
+    <p>No votes cast yet.</p>
+{% else %}
+    {% if winners|length == 1 %}
+        <p><b>Winner:</b> {{ winners[0] }} with {{ max_votes }} vote(s)</p>
+    {% else %}
+        <p><b>It's a tie between:</b> {{ ", ".join(winners) }} with {{ max_votes }} vote(s) each</p>
+    {% endif %}
+{% endif %}
+
+<br>
+<form action="{{ url_for('logout') }}">
+    <button class="btn btn-link" type="submit">Logout</button>
+</form>
+{% endblock %}
